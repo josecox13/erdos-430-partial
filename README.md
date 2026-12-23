@@ -15,6 +15,37 @@ finitely many n are bad. This is the first question of problem 385:
 n is bad exactly when F(n)≤n, with F(n)=max over composite m<n of
 m+p(m) (OEIS A322292, A322293).
 
+## Prior work and what is new here
+
+*Added 23 December 2026 after the
+[review of submission r8pb3y](https://erdosproblemaday.com/submission/r8pb3y).*
+The density theorems below are **not new**, and stronger results were
+already available:
+
+- A. Gafni and T. Tao, *Rough numbers between consecutive primes*,
+  [arXiv:2508.06463](https://arxiv.org/abs/2508.06463) (2025). All but
+  O(X/log²X) of the prime gaps near X contain an m with p(m) at least the
+  length of the gap. If the gap ends at P=n−1, such an m gives m+p(m)>n,
+  except possibly when m is the first integer of the gap and p(m) equals
+  its length. That m is even (for P>3), so the gap is a twin-prime gap,
+  and there are O(X/log²X) of those. So the number of bad n in [X,2X] is
+  O(X/log²X). This implies both the 30.01% bound and the
+  relative-density-zero theorem, with a better rate.
+- Meng Tong, *Erdős problems #385 and #463 for almost all integers*,
+  [hexagon:2611.01517v2](https://hexagonmath.org/2611.01517v2), 1 December
+  2026. For every κ,A>0, F(n)−n>(1−(log n)^{−κ})√n for all but
+  O(N(log N)^{−A}) integers n≤N. This is much stronger than Theorems B, B′
+  and C.
+- A. K. Malek, *Erdős Problems #385 and #430: the size of F(n)−n for
+  almost all n*, [hexagon:2612.00213](https://hexagonmath.org/2612.00213),
+  2 December 2026. For every fixed ε>0, F(n)≥n+(1−ε)√n for almost all n,
+  with a Lean 4 verification. According to the review, Malek also reports
+  computations beyond 10^11.
+
+What remains here is an independent confirmation of the list of bad n up
+to 10^11, together with elementary, self-contained proofs of weaker
+density statements. We have not refereed the preprints above.
+
 ## Criterion
 
 **Lemma.** Let n≥5.
@@ -39,12 +70,15 @@ lists agree. The runs:
 - up to 10^9: 100 bad n, the largest 267680 (17 s);
 - up to 10^11: still exactly 100 bad n, the largest 267680 (1832 s).
 
-So every bad n ≤ 10^11 is ≤ 267680, extending the published range
-(10^8, OEIS b-file of A322293) by a factor 1000.
+So every bad n ≤ 10^11 is ≤ 267680. The OEIS b-file of A322293 covers
+10^8. Larger ranges have been reported elsewhere (see "Prior work"), so
+this is an independent confirmation, not a record.
 
 The OEIS b-file of A322293 has 100 terms (annotated "all terms ≤ 10^8"); our
-list also has 100 terms and agrees with the 59 terms shown on the OEIS page
-(up to 1064). The b-file itself was not downloaded.
+list also has 100 terms. The reviewer of r8pb3y compared the two and found
+them equal term by term. The reviewer also reproduced the list up to 2·10^8
+and the table of δ(w) below with independent code. The range up to 10^11
+was not rerun.
 
 ## Density among shifted primes
 
@@ -218,9 +252,10 @@ F(n)≥n+(1−o(1))√n. Theorem B is far weaker: log n instead of √n.
 
 Tao (blog, 19 Aug 2024, "Erdős problem 385, the parity problem, and
 Siegel zeroes") explains why a complete answer appears to need a
-breakthrough on the parity problem. The results here are a computation
-a positive-proportion statement, and a relative-density-zero theorem. They do not claim the full
-problem.
+breakthrough on the parity problem. The results here are a computation, a
+positive-proportion statement and a relative-density-zero theorem, the last
+two superseded by the work cited under "Prior work". They do not claim the
+full problem.
 
 ## AI use
 
