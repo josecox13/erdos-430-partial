@@ -150,6 +150,42 @@ x is at most xε(y)+(2y)#+O(y²). Choose y=(log x)/3, so that
 (2y)#=e^{θ(2y)}≤x^{0.68} by Rosser–Schoenfeld (θ(t)<1.01624t). The
 shifted-prime statement follows from Dirichlet with y fixed. □
 
+**Theorem C (larger margins, proof sketch).** There is an absolute
+constant c>0 such that, for every s≥10 and every x≥x_0(s),
+
+    #{n≤x : F(n)−n < x^{1/(10s)}} ≪ (e^{−cs}+o(1))·x.
+
+Consequently, for any ψ(n)→∞, F(n)−n ≥ n^{1/ψ(n)} for almost all n.
+
+*Sketch.* Put y=x^{1/(10s)} and N=n−1. Let Z(N) be the number of pairs
+(p,r) such that p is a prime in (y,2y], 1≤r≤y/2, N≡r mod p and N−r has
+no prime factor <p. Every such pair is a witness with margin ≥y/2−1.
+Bound P(Z=0)≤Var Z/(EZ)² over n≤x.
+
+- First moment. For fixed (p,r), sieve the N≤x in the class r mod p by
+  the primes <p, excluding p, with the one-dimensional fundamental
+  lemma at level x^{1/2}. The sifting parameter is ≥5s, which gives
+  EZ=(1+O(e^{−cs}))Σ_{p,r}V(p)/p ≍ y/log²y, where V(p)=∏_{ℓ<p}(1−1/ℓ).
+- Second moment. Pairs with the same p and r≠r' are incompatible.
+  For p≠p', the two-dimensional fundamental lemma applied to
+  (N−r)(N−r') in a class mod pp' gives main terms
+  (V(p)V(p')/(pp'))·𝔖(r−r') with relative error O(e^{−cs}). Here
+  𝔖(d)=∏_{ℓ|d}ℓ/(ℓ−1)·∏_{ℓ∤d}(1−1/(ℓ−1)²), over ℓ<min(p,p') with
+  ℓ≠p,p', and the remaining primes in [min,max) give the plain factor.
+  The pairs with r=r' contribute O(EZ/log y).
+- Singular series. Expand 𝔖 with Ramanujan sums,
+  𝔖(d)=Σ_{q|P(2y)} (μ(q)²/φ(q)²) c_q(d). Since |Σ_{d∈I} c_q(d)|≤2q
+  on any interval I, the average of 𝔖 over the pairs (r,r')∈[1,y/2]²
+  is 1+O(y^{−1}Σ_q q/φ(q)²)=1+O(log y/y), as in Gallagher's lemma.
+- Hence Var Z ≤ EZ + (EZ)²·O(e^{−cs}+log y/y), and so
+  P(Z=0) ≪ e^{−cs}+o(1). □
+
+These are textbook tools: Friedlander–Iwaniec, *Opera de Cribro*,
+Thm 6.9 / Cor. 6.10 for the fundamental lemma; Gallagher (1976) for the
+singular-series average. Every constant is effective, but the details
+are not written out here. Theorem B is the fully explicit,
+self-contained version with margin log n.
+
 Numerically (`margin.py`): every n in [10^7,10^8) has F(n)−n ≥ 0.433√n.
 The minimum is at n=10702487, and the median of (F(n)−n)/√n is 0.879.
 This is consistent with the Erdős–Eggleton–Selfridge expectation
