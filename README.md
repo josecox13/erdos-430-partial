@@ -125,6 +125,36 @@ Remark. Siegel–Walfisz applies with a modulus (2y)#≤(log x)^A, so
 one can take y≍log log x. This gives a quantitative bound of the form
 #{bad n≤x}≪π(x)/log log log x, which is not optimized here.
 
+## Problem 385, second question: F(n)−n→∞ almost everywhere
+
+Problem 385 also asks whether F(n)−n→∞. A witness p for n (as in the
+lemma) with r=(n−1) mod p gives m=p⌊(n−1)/p⌋ and
+
+    F(n)−n ≥ m+p−n = p−1−r.
+
+**Theorem B.** For large x, all n≤x except
+O(x/(log log x·log log log x)) of them satisfy F(n)≥n+(1/6)log x−1.
+In particular F(n)−n→∞ along a set of density 1. For every fixed K,
+the n with n−1 prime and F(n)≤n+K also have relative density 0 among
+shifted primes.
+
+*Proof.* Repeat the proof above with N=n−1 in place of P, with N
+uniform over all residues mod (2y)#, and with A replaced by
+A'={r∈[1,y/2] : N−r has no prime factor ≤y}. The least p*∈B with
+N mod p*∈A' is a witness as before, and its margin is
+p*−1−r ≥ y/2−1. In Step 3 the residues s_ℓ are uniform on
+[0,ℓ−1]. The same estimates hold, with ℓ/(ℓ−1) in place of
+(ℓ−1)/(ℓ−2). Hence the n with no such witness have density
+ε(y) ≪ 1/(log y·log log y) in each period mod (2y)#. Their count up to
+x is at most xε(y)+(2y)#+O(y²). Choose y=(log x)/3, so that
+(2y)#=e^{θ(2y)}≤x^{0.68} by Rosser–Schoenfeld (θ(t)<1.01624t). The
+shifted-prime statement follows from Dirichlet with y fixed. □
+
+Numerically (`margin.py`): every n in [10^7,10^8) has F(n)−n ≥ 0.433√n.
+The minimum is at n=10702487, and the median of (F(n)−n)/√n is 0.879.
+This is consistent with the Erdős–Eggleton–Selfridge expectation
+F(n)≥n+(1−o(1))√n. Theorem B is far weaker: log n instead of √n.
+
 ## Context and limits
 
 Tao (blog, 19 Aug 2024, "Erdős problem 385, the parity problem, and
