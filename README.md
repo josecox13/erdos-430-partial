@@ -150,6 +150,27 @@ x is at most xε(y)+(2y)#+O(y²). Choose y=(log x)/3, so that
 (2y)#=e^{θ(2y)}≤x^{0.68} by Rosser–Schoenfeld (θ(t)<1.01624t). The
 shifted-prime statement follows from Dirichlet with y fixed. □
 
+**Theorem B′ (sharper exceptional set).** For large x, all n≤x except
+O(x(log log x)²/log x) of them satisfy F(n)≥n+(1/6)log x−1.
+
+*Proof.* Use a direct second moment over N=n−1 uniform mod M=(2y)#,
+instead of taking the least witness. Count the events E_{p,r}: p a
+prime in (y,2y], 1≤r≤p/2, N≡r (mod p), and N−r has no prime factor
+ℓ<p. For N≥4y², each event is a witness (p∤n because r≠p−1) with
+margin p−1−r ≥ y/2−1. By CRT the moments are exact:
+P(E_{p,r})=V(p)/p, where V(p)=∏_{ℓ<p}(1−1/ℓ). Events with the same p
+are disjoint. For p<p',
+P(E∩E')=(V(p)V(p')/(pp'))·𝔖_p(r−r')·[p∤r−r']/(1−1/p), where
+𝔖_p(d)=∏_{ℓ<p,ℓ|d} ℓ/(ℓ−1)·∏_{ℓ<p,ℓ∤d}(1−1/(ℓ−1)²). Expand 𝔖_p in
+Ramanujan sums. For each fixed r, the number of r' ≡ r (mod e) is
+within 1 of the expected count, which gives
+Σ_{r,r'}𝔖_p(r−r') = (#pairs)+O(y log y). Hence
+E Z² ≤ EZ+(1+O(log y/y))(EZ)², with EZ≫y/log²y, and so
+P(Z=0)≪log²y/y. Conclude as in Theorem B with y=(log x)/3. The
+details are written out for the mirror problem 463 in
+[erdos-463-partial](https://github.com/josecox13/erdos-463-partial)
+(Theorem 2 and its lemma), where the same events appear with u=−r. □
+
 **Theorem C (larger margins, proof sketch).** There is an absolute
 constant c>0 such that, for every s≥10 and every x≥x_0(s),
 
