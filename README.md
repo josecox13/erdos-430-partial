@@ -70,20 +70,67 @@ equidistributed over reduced classes mod w#, so
 relative density.
 
 Monte Carlo (`mc.py`, 20000 samples, not rigorous) gives
-δ(50)≈0.108, δ(100)≈0.022, δ(200)≈0.0013 and δ(400)≈0. This suggests
-δ(w)→0, that is, relative density zero. The natural proof uses Lévy's
-conditional Borel–Cantelli. Given P mod (p−1)#, the residue r=P mod p is
-uniform on [1,p−1], and p is a witness exactly when r≤p−2 and P−r has
-no prime factor below p. A Gallagher-type second moment for rough
-numbers in random windows would then finish the argument. That second
-moment is not carried out here.
+δ(50)≈0.108, δ(100)≈0.022, δ(200)≈0.0013 and δ(400)≈0. The next
+theorem proves that δ(w)→0.
+
+## Relative density zero
+
+**Theorem.** δ(w)→0 as w→∞. Hence #{bad n≤x}=o(π(x)): almost every
+n with n−1 prime is good.
+
+Since δ is nonincreasing, it suffices to show δ(2y)→0 as y→∞. Let P
+be uniform over the reduced classes mod w# with w≥2y, and take P>w²,
+which changes nothing because only the class matters. Put z=(log y)²,
+let B be the set of primes in (y,2y], and r_p=P mod p for p∈B.
+
+*Step 1 (a free witness).* Let A be the set of r∈[1,y] such that P−r
+has no prime factor ≤y. Then A depends only on P mod y#. Suppose some
+p∈B has r_p∈A, and let p* be the least such p, with r=r_p*. Then p*
+is a witness. First, r≤y<p*−1, so p*∤P+1. Next, Q=⌊P/p*⌋=(P−r)/p*.
+A prime ℓ≤y does not divide Q, because r∈A. A prime ℓ∈B with ℓ<p*
+divides Q exactly when r_ℓ=r, since both lie in [1,ℓ−1]. That cannot
+happen, because r_ℓ∉A by the minimality of p* while r∈A.
+
+*Step 2 (conditioning).* Given P mod y#, the r_p for p∈B are
+independent and uniform on [1,p−1] by the Chinese remainder theorem.
+Therefore
+
+    P(no witness ≤2y) ≤ E[∏_{p∈B}(1−|A|/(p−1))] ≤ E[exp(−c|A|/log y)],
+
+with c=(log 2)/2, using Σ_{p∈B}1/(p−1)≥c/log y for large y (Mertens).
+
+*Step 3 (|A| is large with high probability).* Let R_0 be the set of
+r∈[1,y] such that r≢P mod ℓ for every prime ℓ≤z. This is one excluded
+class for each such prime. The fundamental lemma of sieve theory
+(level √y, with s=log y/(4 log log y)→∞) gives
+|R_0|≥½ y ∏_{ℓ≤z}(1−1/ℓ) for every choice of classes. Given P mod z#,
+the residues s_ℓ=P mod ℓ for ℓ∈(z,y] are independent and uniform on
+[1,ℓ−1], and |A|=Σ_{r∈R_0} I_r with I_r=∏_{z<ℓ≤y}1[s_ℓ≢r mod ℓ]. So
+
+    μ := E|A| ≥ |R_0| ∏_{z<ℓ≤y}(1−1/(ℓ−1)) ≫ y/log y.
+
+For r≠r' in R_0 with d=r−r', a factor-by-factor comparison gives
+
+    E[I_r I_r'] ≤ E[I_r] E[I_r'] ∏_{ℓ | d, ℓ>z} (ℓ−1)/(ℓ−2).
+
+Since |d|<y, at most log y/log z primes ℓ>z divide d. The product is
+therefore at most exp(log y/((z−2)log z)) ≤ 1+η with
+η≤2/(log y·log log y). It follows that Var|A| ≤ μ+ημ², and by
+Chebyshev P(|A|<μ/2) ≤ 4/μ+4η.
+
+*Conclusion.* We get δ(2y) ≤ 4/μ+4η+exp(−cμ/(2 log y)) →0, because
+μ≫y/log y. □
+
+Remark. Siegel–Walfisz applies with a modulus (2y)#≤(log x)^A, so
+one can take y≍log log x. This gives a quantitative bound of the form
+#{bad n≤x}≪π(x)/log log log x, which is not optimized here.
 
 ## Context and limits
 
 Tao (blog, 19 Aug 2024, "Erdős problem 385, the parity problem, and
 Siegel zeroes") explains why a complete answer appears to need a
 breakthrough on the parity problem. The results here are a computation
-and a positive-proportion statement only. They do not claim the full
+a positive-proportion statement, and a relative-density-zero theorem. They do not claim the full
 problem.
 
 ## AI use
