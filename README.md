@@ -42,7 +42,9 @@ lists agree. The runs:
 So every bad n ≤ 10^11 is ≤ 267680, extending the published range
 (10^8, OEIS b-file of A322293) by a factor 1000.
 
-The 100 bad n up to 10^8 match the OEIS b-file of A322293.
+The OEIS b-file of A322293 has 100 terms (annotated "all terms ≤ 10^8"); our
+list also has 100 terms and agrees with the 59 terms shown on the OEIS page
+(up to 1064). The b-file itself was not downloaded.
 
 ## Density among shifted primes
 
