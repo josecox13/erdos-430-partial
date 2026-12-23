@@ -174,9 +174,11 @@ Bound P(Z=0)≤Var Z/(EZ)² over n≤x.
   ℓ≠p,p', and the remaining primes in [min,max) give the plain factor.
   The pairs with r=r' contribute O(EZ/log y).
 - Singular series. Expand 𝔖 with Ramanujan sums,
-  𝔖(d)=Σ_{q|P(2y)} (μ(q)²/φ(q)²) c_q(d). Since |Σ_{d∈I} c_q(d)|≤2q
-  on any interval I, the average of 𝔖 over the pairs (r,r')∈[1,y/2]²
-  is 1+O(y^{−1}Σ_q q/φ(q)²)=1+O(log y/y), as in Gallagher's lemma.
+  𝔖(d)=Σ_{q|P(2y)} (μ(q)²/φ(q)²) c_q(d), because each local factor
+  is 1+c_ℓ(d)/(ℓ−1)². Since c_q(d)=Σ_{e|(q,d)}μ(q/e)e, the sum over
+  pairs Σ_{r,r'≤h} c_q(r−r') is O(hσ(q)) for q>1, with h=y/2. So the
+  average of 𝔖 over the pairs is 1+O(h^{−1}Σ_q σ(q)/φ(q)²)
+  =1+O(log y/y), as in Gallagher's lemma.
 - Hence Var Z ≤ EZ + (EZ)²·O(e^{−cs}+log y/y), and so
   P(Z=0) ≪ e^{−cs}+o(1). □
 
